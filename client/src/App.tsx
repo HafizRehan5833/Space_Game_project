@@ -5,7 +5,6 @@ import { useAudio } from "./lib/stores/useAudio";
 import Game from "./components/Game";
 import "@fontsource/inter";
 
-// Define control keys for the game
 const controls = [
   { name: "forward", keys: ["KeyW", "ArrowUp"] },
   { name: "backward", keys: ["KeyS", "ArrowDown"] },
@@ -15,23 +14,19 @@ const controls = [
   { name: "hyperspace", keys: ["KeyH", "ShiftLeft", "ShiftRight"] },
 ];
 
-// Main App component
 function App() {
   const { setBackgroundMusic, setHitSound, setSuccessSound } = useAudio();
 
-  // Load audio elements on component mount
   useEffect(() => {
-    // Background music
+    
     const bgMusic = new Audio("/sounds/background.mp3");
     bgMusic.loop = true;
     bgMusic.volume = 0.5;
     setBackgroundMusic(bgMusic);
 
-    // Hit sound for collisions
     const hit = new Audio("/sounds/hit.mp3");
     setHitSound(hit);
 
-    // Success sound for destroying asteroids
     const success = new Audio("/sounds/success.mp3");
     setSuccessSound(success);
   }, [setBackgroundMusic, setHitSound, setSuccessSound]);
